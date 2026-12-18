@@ -1,0 +1,14 @@
+
+.image:hover{
+  display: inline-block;
+  width: 40px;
+  height: 40px;
+  background-color: #052f88; /* your exact blue */
+  -webkit-mask-image: url(`http://localhost/project/borrow.png`);
+  mask-image: url(`http://localhost/project/borrow.png`);
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+
+}

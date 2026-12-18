@@ -1,0 +1,83 @@
+.body {
+  position: relative;
+  color: #000;
+  padding: 5px 12px;
+  border-radius: 4px;
+  background-color: #51df74;
+}
+
+.body::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #51df74, #22b8cf);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.body:hover::after {
+  opacity: 1;
+}   
+.body * {
+  position: relative;
+  z-index: 1;
+}
+.carddes{
+    margin-top: 70px;
+}
+.body {
+  position: relative;
+  color: #000;
+  padding: 5px 12px;
+  border-radius: 4px;
+  background-color: #51df74;
+}
+
+.body::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #51df74, #22b8cf);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.body:hover::after {
+  opacity: 1;
+}   
+.body * {
+  position: relative;
+  z-index: 1;
+}
+.carddes{
+    margin-top: 70px;
+}
+.button {
+  position: relative;
+  overflow: hidden;
+  transition: transform 3s ease;
+}
+
+.button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(40deg, #22b8cf, #f11111);
+  opacity: 0;
+  transition: opacity 3s ease;
+  z-index: 0;
+}
+
+.button:hover {
+  transform: scale(1.05);
+}
+
+.button:hover::before {
+  opacity: 1;
+}
+.button span {
+  position: relative;
+  z-index: 1;
+}

@@ -1,0 +1,15 @@
+.button{
+   transition:transform 3.0s ease; 
+}
+.button::before{
+    content:"";
+    position: absolute;
+  inset: 0;
+  background: linear-gradient(40deg, #22b8cf, #f11111);
+  opacity: 0;
+  transition: opacity 3s ease;
+  z-index: 0;
+}
+.button:hover {
+  transform: scale(1.05);
+}
