@@ -1,58 +1,84 @@
-import './signup.css';
-import api from './axois';
-import { useState,useEffect, useReducer } from 'react';
-import { useNavigate } from 'react-router-dom';
-export default function Signin(){
-    const [user,setUser]= useState({email:'',
-      password:''
-    });
-    const [role,setRole] = useState({});
-    const [exist,setExist] = useState(false);
-    const [message,setMessage] = useState('');
-    const navigate = useNavigate();
-    const handleLogin = ()=>{
-      api.get('/login',user).then(res=>{ if(res.data.email == user.email && res.data.password == user.password ) {setExist(true); setRole(res.data.role)}} );
-      if(!exist){
-         setMessage('email or password is not exist');
+import { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import api from "./axois";
+import "./signup.css";
+
+export default function Signin() {
+  const [user, setUser] = useState({ email: "", password: "" });
+  const [message, setMessage] = useState("");
+  const [loading, setLoading] = useState(false);
+  const navigate = useNavigate();
+
+  const handleLogin = async (event) => {
+    event.preventDefault();
+    setLoading(true);
+    setMessage("");
+
+    try {
+      const response = await api.post("/login", user);
+      localStorage.setItem("token", response.data.token);
+      navigate("/home");
+    } catch (error) {
+      if (error.response?.status === 401) {
+        setMessage("Email or password is incorrect.");
+      } else {
+        setMessage(error.response?.data?.message || "Something went wrong. Please try again.");
       }
-      else{
-        if(role == "admin"){
-           setLink('/homeadmin');
-        }
-        if(role == "adherant"){
-          setLink('/home');
-        }
-      }
+    } finally {
+      setLoading(false);
     }
-    return(
-        <>
-         <div className="container-fluid d-flex justify-content-center " >
-         <div className='card carddes shadow rounded' style={{width:"40%",height:"350px"}}>
-      <span className='card-header text-center'>
-        sign in
-      </span>
-      <div className='card-body body d-flex flex-column justify-content-center'>
-      
-      <div className="row my-2 ">
-        <label>Email:</label>
-       
-       <div className="col-12">
-       <input className='form-control' name='email' value={user.email} onChange={e=>setUser({...user,email: e.target.value})} />
-       </div>
-      </div>
-      <div className="row mt-4 mb-5">
-        <label>Password:</label>
-        <div className="col-12">
-       <input className='form-control' name='password' value={user.password} onChange={e=>setUser({...user,password:e.target.value})}  />
-       </div>
-      </div>
-      <span>{message}</span>
-      <button className='form-control button' onClick={Interface}>Log in</button>
-      
-      <span className='text-center'>if you don t have account, <a href='/signup'>create one </a></span>
-      </div>
-     </div>
-     </div>
-        </>
-    )
+  };
+
+  return (
+    <main className="auth-page">
+      <section className="auth-card">
+        <div className="auth-card-header">
+          <span className="auth-card-icon" aria-hidden="true">F</span>
+          <span className="auth-eyebrow">Welcome back</span>
+          <h1>Sign in to your account</h1>
+          <p>Enter your details to continue exploring the library.</p>
+        </div>
+
+        <form className="auth-form" onSubmit={handleLogin}>
+          <div className="auth-field">
+            <label htmlFor="login-email">Email address</label>
+            <input
+              id="login-email"
+              type="email"
+              name="email"
+              value={user.email}
+              onChange={(event) => setUser({ ...user, email: event.target.value })}
+              placeholder="name@example.com"
+              autoComplete="email"
+              required
+            />
+          </div>
+
+          <div className="auth-field">
+            <label htmlFor="login-password">Password</label>
+            <input
+              id="login-password"
+              type="password"
+              name="password"
+              value={user.password}
+              onChange={(event) => setUser({ ...user, password: event.target.value })}
+              placeholder="Enter your password"
+              autoComplete="current-password"
+              required
+            />
+          </div>
+
+          {message && <div className="auth-message auth-message-error" role="alert">{message}</div>}
+
+          <button className="auth-submit" type="submit" disabled={loading}>
+            {loading ? "Signing in..." : "Sign in"}
+          </button>
+        </form>
+
+        <p className="auth-switch">
+          New to Falasteen? <Link to="/signup">Create an account</Link>
+        </p>
+      </section>
+    </main>
+  );
 }
