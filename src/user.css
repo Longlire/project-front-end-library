@@ -13,7 +13,7 @@
 .users-eyebrow {
   display: inline-block;
   margin-bottom: 12px;
-  color: #51df74;
+  color: var(--theme-green-light);
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.15em;

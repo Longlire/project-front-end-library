@@ -11,6 +11,8 @@ import ManageBook from './ManageBook'
 import AddBook from './AddBook'
 import UpdateBook from './UpdateBook'
 import About from './About'
+import Replay from './Replay'
+import ManageLoans from './ManageLoans'
 import './App.css';
 
 function App() {
@@ -30,6 +32,8 @@ function App() {
             <Route path='/addbook' element={<AddBook/>}/> 
             <Route path='/updatebook/:id' element={<UpdateBook/>}/>
             <Route path='/about' element={<About/>}/>
+            <Route path='/replay' element={<Replay/>}/>
+            <Route path='/loans' element={<ManageLoans/>}/>
           </Routes>
         </div>
         <Footer/>

@@ -33,7 +33,7 @@
 .category-section-label {
   display: inline-block;
   margin-bottom: 16px;
-  color: #51df74;
+  color: var(--theme-green);
   font-size: 0.74rem;
   font-weight: 700;
   letter-spacing: 0.15em;
@@ -62,9 +62,9 @@
   align-items: center;
   gap: 20px;
   padding: 13px 20px;
-  color: #112318;
-  background: #51df74;
-  border-color: #51df74;
+  color: #ffffff;
+  background: var(--theme-green);
+  border-color: var(--theme-green);
   border-radius: 6px;
   font-weight: 600;
   transition: background 0.2s ease, transform 0.2s ease;
@@ -72,9 +72,9 @@
 
 .category-browse-button:hover,
 .category-browse-button:focus {
-  color: #112318;
-  background: #73e991;
-  border-color: #73e991;
+  color: #ffffff;
+  background: var(--theme-green-dark);
+  border-color: var(--theme-green-dark);
   transform: translateY(-2px);
 }
 
@@ -199,6 +199,12 @@
 .category-tone-5 {
   --category-accent: #b05562;
   --category-soft: #f8e5e8;
+}
+
+.category-card-palestine {
+  --category-accent: var(--theme-green);
+  --category-soft: var(--theme-green-soft);
+  border-top: 3px solid var(--theme-red);
 }
 
 .category-card-top {

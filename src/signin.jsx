@@ -31,7 +31,13 @@ export default function Signin() {
 
   return (
     <main className="auth-page">
-      <section className="auth-card">
+      <div className="auth-signup-layout">
+        <img
+          src="/free_palestine.jpeg"
+          alt="Free Palestine illustration"
+          className="auth-side-image"
+        />
+        <section className="auth-card auth-card-wide">
         <div className="auth-card-header">
           <span className="auth-card-icon" aria-hidden="true">F</span>
           <span className="auth-eyebrow">Welcome back</span>
@@ -75,10 +81,11 @@ export default function Signin() {
           </button>
         </form>
 
-        <p className="auth-switch">
-          New to Falasteen? <Link to="/signup">Create an account</Link>
-        </p>
-      </section>
+          <p className="auth-switch">
+            New to Falasteen? <Link to="/signup">Create an account</Link>
+          </p>
+        </section>
+      </div>
     </main>
   );
 }

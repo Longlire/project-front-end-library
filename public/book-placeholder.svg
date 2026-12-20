@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 840" role="img" aria-labelledby="title description">
+  <title id="title">Falasteen Library book cover placeholder</title>
+  <desc id="description">A dark green and red book illustration with the text Falasteen Library.</desc>
+  <rect width="600" height="840" fill="#151b18"/>
+  <rect width="600" height="12" fill="#149954"/>
+  <rect x="0" y="828" width="600" height="12" fill="#e4312b"/>
+  <circle cx="510" cy="120" r="170" fill="none" stroke="#149954" stroke-opacity=".12" stroke-width="54"/>
+  <g fill="none" stroke="#ffffff" stroke-width="10" stroke-linejoin="round">
+    <path d="M140 260c65-24 116-13 160 24v280c-44-37-95-48-160-24z"/>
+    <path d="M460 260c-65-24-116-13-160 24v280c44-37 95-48 160-24z"/>
+    <path d="M300 284v280" stroke="#149954"/>
+  </g>
+  <text x="300" y="650" fill="#ffffff" font-family="Georgia,serif" font-size="54" font-weight="700" text-anchor="middle">Falasteen</text>
+  <text x="300" y="696" fill="#42c77b" font-family="Arial,sans-serif" font-size="20" font-weight="600" letter-spacing="6" text-anchor="middle">PALESTINE LIBRARY</text>
+  <text x="300" y="752" fill="#9caaa0" font-family="Arial,sans-serif" font-size="18" text-anchor="middle">Cover image unavailable</text>
+</svg>

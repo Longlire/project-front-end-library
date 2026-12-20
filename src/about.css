@@ -30,7 +30,7 @@
 .about-section-kicker {
   display: inline-block;
   margin-bottom: 18px;
-  color: #51df74;
+  color: var(--theme-green);
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.16em;
@@ -47,7 +47,7 @@
 }
 
 .about-hero h1 span {
-  color: #51df74;
+  color: var(--theme-green);
 }
 
 .about-hero-text {
@@ -67,16 +67,16 @@
 }
 
 .about-primary-btn {
-  color: #102417;
-  background: #51df74;
-  border-color: #51df74;
+  color: #ffffff;
+  background: var(--theme-green);
+  border-color: var(--theme-green);
 }
 
 .about-primary-btn:hover,
 .about-primary-btn:focus {
-  color: #102417;
-  background: #70e88e;
-  border-color: #70e88e;
+  color: #ffffff;
+  background: var(--theme-green-dark);
+  border-color: var(--theme-green-dark);
   box-shadow: 0 8px 24px rgba(81, 223, 116, 0.2);
   transform: translateY(-2px);
 }
@@ -92,7 +92,7 @@
 }
 
 .about-card-label {
-  color: #51df74;
+  color: var(--theme-green);
   font-size: 0.8rem;
   font-weight: 600;
   text-transform: uppercase;

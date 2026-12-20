@@ -41,8 +41,15 @@ export default function Signup() {
 
   return (
     <main className="auth-page">
-      <section className="auth-card auth-card-wide">
-        <div className="auth-card-header">
+      <div className="auth-signup-layout">
+        <img
+          src="/free_palestine.jpeg"
+          alt="Free Palestine illustration"
+          className="auth-side-image"
+        />
+        <section className="auth-card auth-card-wide">
+          <div className="auth-card-header">
+          
           <span className="auth-card-icon" aria-hidden="true">F</span>
           <span className="auth-eyebrow">Join Falasteen</span>
           <h1>Create your account</h1>
@@ -140,10 +147,11 @@ export default function Signup() {
           </button>
         </form>
 
-        <p className="auth-switch">
-          Already have an account? <Link to="/login">Sign in</Link>
-        </p>
-      </section>
+          <p className="auth-switch">
+            Already have an account? <Link to="/login">Sign in</Link>
+          </p>
+        </section>
+      </div>
     </main>
   );
 }

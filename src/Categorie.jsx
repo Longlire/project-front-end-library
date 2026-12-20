@@ -1,8 +1,10 @@
 import { Link } from "react-router-dom";
 
 export default function Categorie({ name, description, index = 0 }) {
+  const isPalestineCollection = name === "Palestine";
+
   return (
-    <article className={`category-card category-tone-${index % 6}`}>
+    <article className={`category-card category-tone-${index % 6}${isPalestineCollection ? " category-card-palestine" : ""}`}>
       <div className="category-card-top">
         <span className="category-monogram" aria-hidden="true">
           {name.charAt(0)}

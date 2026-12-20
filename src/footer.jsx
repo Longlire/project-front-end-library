@@ -10,13 +10,12 @@ export default function Footer() {
             <Link className="footer-brand" to="/home">
               <span className="footer-brand-mark">F</span>
               <span className="footer-brand-name">
-                Falasteen
+                Resistance
                 <small>Palestine Library</small>
               </span>
             </Link>
             <p className="footer-description">
-              Sharing Palestinian stories, preserving our heritage, and keeping
-              the cause alive through knowledge and learning.
+              A library that support the palestinien cause
             </p>
           </div>
 
@@ -43,7 +42,6 @@ export default function Footer() {
             <h2 className="footer-heading">Get in touch</h2>
             <address className="footer-contact">
               <span>12 Knowledge Street, Book City</span>
-              <a href="tel:+15550142026">+1 (555) 014-2026</a>
               <a href="mailto:hello@falasteenlibrary.example">
                 hello@falasteenlibrary.example
               </a>
@@ -54,7 +52,7 @@ export default function Footer() {
 
       <div className="container footer-bottom">
         <span>© {new Date().getFullYear()} Falasteen Library. All rights reserved.</span>
-        <span>Made for curious minds.</span>
+        <span>Made for the ones who beleive in humanity .</span>
       </div>
     </footer>
   );

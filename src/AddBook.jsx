@@ -1,55 +1,56 @@
-import { useState,useEffect } from 'react';
-import api from './axois';
-export default function AddBook(){
-   const [book,setBook]= useState({titre:'',
-                          image_path:'',
-                          auteur:'',
-                          isbn:'',
-})
- const handleAdd = (e)=>{
-    e.preventDefault();
-    api.post('/books',book).then(res => alert("Book added!"))
-  .catch(err => console.error(err.response?.data));;
- }
-    return(
-        <>
-         <div className="container-fluid d-flex justify-content-center" >
-          <form onSubmit={handleAdd}>
-         <div className='card carddes shadow  rounded' style={{width:"80%"}} >
-      <span className='card-header text-center'>
-        Add Book
-      </span>
-      <div className='card-body body'>
-      <div className="row my-2">
-        <label>Title:</label>
-        <div className="col-12">
-       <input name='name' className='form-control' value={book.titre} onChange={e => setBook({...book,titre: e.target.value})}/>
-       </div>
+import { useState } from "react";
+import { Link } from "react-router-dom";
+import api from "./axois";
+import BookForm from "./BookForm";
+
+export default function AddBook() {
+  const [submitting, setSubmitting] = useState(false);
+  const [message, setMessage] = useState({ type: "", text: "" });
+
+  const handleAdd = async (book) => {
+    setSubmitting(true);
+    setMessage({ type: "", text: "" });
+
+    try {
+      await api.post("/books", book);
+      setMessage({ type: "success", text: "The book was added to the catalogue successfully." });
+      return true;
+    } catch (error) {
+      const validationErrors = error.response?.data?.errors;
+      const firstValidationError = validationErrors
+        ? Object.values(validationErrors)[0]?.[0]
+        : null;
+      setMessage({
+        type: "error",
+        text: firstValidationError || error.response?.data?.message || "Unable to add this book.",
+      });
+      return false;
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  return (
+    <main className="book-form-page">
+      <div className="book-form-shell">
+        <Link className="book-form-back" to="/managebook">
+          <span aria-hidden="true">←</span>
+          Back to book management
+        </Link>
+        <section className="book-form-card">
+          <div className="book-form-heading">
+            <span className="book-form-kicker">Catalogue administration</span>
+            <h1>Add a new book</h1>
+            <p>Enter the book details below to make it available in the library catalogue.</p>
+          </div>
+          <BookForm
+            onSubmit={handleAdd}
+            submitLabel="Add book"
+            submitting={submitting}
+            message={message}
+          />
+        </section>
       </div>
-      <div className="row my-2">
-        <label>Image_path:</label>
-        <div className="col-12">
-       <input name='name' className='form-control' value={book.image_path} onChange={e => setBook({...book,image_path: e.target.value})}/>
-       </div>
-      </div>
-      <div className="row my-2">
-        <label>author:</label>
-       <div className="col-12">
-       <input name='email' className='form-control'  value={book.auteur} onChange={e => setBook({...book,auteur: e.target.value})}/>
-       </div>
-      </div>
-      <div className="row ">
-        <label>ISBN:</label>
-        <div className="col-12">
-       <input name='password' className='form-control'  value={book.isbn} onChange={e => setBook({...book,isbn: e.target.value})}/>
-       </div>
-      </div>
-     
-      <button className='mt-2 form-control button' type='submit'><span>Add</span></button>
-      </div>
-     </div>
-     </form>
-     </div>
-        </>
-    )
+    </main>
+  );
 }

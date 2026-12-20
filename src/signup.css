@@ -39,13 +39,36 @@
   top: 0;
   right: 0;
   left: 0;
+  z-index: 1;
   height: 3px;
-  background: #51df74;
+  background: var(--theme-green);
   content: "";
 }
 
+.auth-signup-layout {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  width: 100%;
+  max-width: 1060px;
+}
+
+.auth-side-image {
+  width: 370px;
+  min-width: 0;
+  border: 1px solid #e0e7e1;
+  border-right: 0;
+  border-radius: 16px 0 0 16px;
+  object-fit: cover;
+  object-position: center;
+  box-shadow: 0 20px 55px rgba(24, 40, 29, 0.12);
+}
+
 .auth-card-wide {
+  flex: 1;
   max-width: 620px;
+  border-left: 0;
+  border-radius: 0 16px 16px 0;
 }
 
 .auth-card-header {
@@ -61,8 +84,8 @@
   height: 45px;
   margin-bottom: 18px;
   border-radius: 11px;
-  color: #17241b;
-  background: #51df74;
+  color: #ffffff;
+  background: var(--theme-green);
   font-family: Georgia, serif;
   font-size: 1.5rem;
   font-weight: 700;
@@ -147,8 +170,8 @@
   padding: 10px 18px;
   border: 1px solid #43c865;
   border-radius: 7px;
-  color: #142019;
-  background: #51df74;
+  color: #ffffff;
+  background: var(--theme-green);
   font-size: 0.86rem;
   font-weight: 650;
   cursor: pointer;
@@ -158,7 +181,7 @@
 .auth-submit:hover:not(:disabled),
 .auth-submit:focus:not(:disabled) {
   border-color: #5bdc7c;
-  background: #6be58a;
+  background: var(--theme-green-dark);
   box-shadow: 0 7px 18px rgba(63, 180, 96, 0.16);
   transform: translateY(-1px);
 }
@@ -208,10 +231,44 @@
   text-decoration: underline;
 }
 
+@media (max-width: 991px) {
+  .auth-signup-layout {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .auth-side-image {
+    width: 100%;
+    max-width: 620px;
+    height: 240px;
+    border-right: 1px solid #e0e7e1;
+    border-bottom: 0;
+    border-radius: 16px 16px 0 0;
+  }
+
+  .auth-card-wide {
+    width: 100%;
+    max-width: 620px;
+    border-top: 0;
+    border-left: 1px solid #e0e7e1;
+    border-radius: 0 0 16px 16px;
+  }
+}
+
 @media (max-width: 575px) {
   .auth-page {
     align-items: flex-start;
     padding: 32px 14px 48px;
+  }
+
+  .auth-signup-layout {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .auth-side-image {
+    width: 100%;
+    height: 180px;
   }
 
   .auth-card-header {

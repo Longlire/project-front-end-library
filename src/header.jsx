@@ -50,8 +50,8 @@ export default function Header() {
         <NavLink className="header-brand" to="/home" onClick={closeMenu}>
           <span className="header-brand-mark">F</span>
           <span className="header-brand-name">
-            Falasteen
-            <small>Palestine Library</small>
+            Resistance
+            <small>Resistance Library</small>
           </span>
         </NavLink>
 
@@ -83,6 +83,13 @@ export default function Header() {
                 List
               </NavLink>
             </li>
+            {(role === "admin" || role === "bibliothecaire") && (
+              <li>
+                <NavLink className={getNavLinkClass} to="/loans" onClick={closeMenu}>
+                  Loans
+                </NavLink>
+              </li>
+            )}
             {role === "admin" && (
               <>
                 <li>
@@ -95,6 +102,16 @@ export default function Header() {
                     Manage users
                   </NavLink>
                 </li>
+              </>
+            )}
+            {role === "adherent" && (
+              <>
+                <li>
+                  <NavLink className={getNavLinkClass} to="/replay" onClick={closeMenu}>
+                    Replay 
+                  </NavLink>
+                </li>
+                
               </>
             )}
           </ul>

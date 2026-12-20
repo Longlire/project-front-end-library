@@ -1,3 +1,19 @@
+:root {
+  --theme-black: #151b18;
+  --theme-white: #ffffff;
+  --theme-green: #149954;
+  --theme-green-dark: #0e713d;
+  --theme-green-light: #42c77b;
+  --theme-green-soft: #e7f5ed;
+  --theme-red: #e4312b;
+  --theme-red-dark: #b92520;
+  --theme-red-soft: #fdecea;
+  --theme-ink: #202522;
+  --theme-muted: #6f7b72;
+  --theme-border: #dfe6e0;
+  --theme-surface: #f5f7f5;
+}
+
 .app-wrapper {
   min-height: 100vh;
   display: flex;
