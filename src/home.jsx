@@ -17,6 +17,7 @@ export default function Home() {
   const [deletingId, setDeletingId] = useState(null);
   const [borrowDialogBook, setBorrowDialogBook] = useState(null);
   const [notice, setNotice] = useState({ bookId: null, type: "", text: "" });
+  const [name,setName] = useState(null);
   const location = useLocation();
   const navigate = useNavigate();
 
@@ -50,6 +51,7 @@ export default function Home() {
     api.get("/me")
       .then((response) => {
         if (!ignore) setRole(response.data.user.role);
+        setName(response.data.user.nom);
       })
       .catch(() => {
         if (!ignore) {
@@ -141,6 +143,7 @@ export default function Home() {
           <div className="row align-items-end g-4">
             <div className="col-lg-8">
               <span className="home-eyebrow">Falasteen Library catalogue</span>
+              {role && (<h1>Hello {name},</h1>) }
               <h1>Discover stories worth keeping.</h1>
               <p>Explore books, find new perspectives, and reserve your next read.</p>
             </div>

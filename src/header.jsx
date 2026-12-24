@@ -9,7 +9,14 @@ const getNavLinkClass = ({ isActive }) =>
 export default function Header() {
   const [role, setRole] = useState(null);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [accountOpen,setAccountOpen] = useState(false);
   const location = useLocation();
+  const [user,setUser] =useState({
+    first_name : "",
+    last_name:"",
+    email:"",
+    image:""
+  })
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -20,7 +27,15 @@ export default function Header() {
 
     api.get("/me")
       .then((response) => {
+        const data = response.data.user;
         if (!ignore) setRole(response.data.user.role);
+        setUser({
+          first_name: data.prenom,
+          last_name: data.nom,
+          email: data.email,
+          image: data.adherent?.image || "",
+        });
+        
       })
       .catch(() => {
         if (!ignore) {
@@ -34,6 +49,16 @@ export default function Header() {
     };
   }, [location.pathname]);
 
+  useEffect(() => {
+    const handleAccountUpdated = (event) => {
+      const data = event.detail || {};
+      setUser((currentUser) => ({ ...currentUser, ...data }));
+    };
+
+    window.addEventListener("account-updated", handleAccountUpdated);
+    return () => window.removeEventListener("account-updated", handleAccountUpdated);
+  }, []);
+
   const closeMenu = () => setMenuOpen(false);
 
   const handleLogout = async () => {
@@ -43,6 +68,10 @@ export default function Header() {
     setMenuOpen(false);
     navigate("/login");
   };
+
+  const avatarUrl = user.image
+    ? (/^https?:\/\//i.test(user.image) ? user.image : `http://127.0.0.1:8000/storage/${user.image.replace(/^\/+/, "")}`)
+    : "/book-placeholder.svg";
 
   return (
     <nav className="site-header">
@@ -111,19 +140,43 @@ export default function Header() {
                     Replay 
                   </NavLink>
                 </li>
+
+                
                 
               </>
             )}
           </ul>
 
           <div className="header-auth">
-            {role ? (
+            {role ? (<>
               <button className="header-auth-button header-logout-button" type="button" onClick={handleLogout}>
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M10 5H5v14h5m4-3 4-4-4-4m4 4H9" />
                 </svg>
                 Log out
               </button>
+              <li>
+                  <button className="circle" type="button" aria-label="Account menu" aria-expanded={accountOpen} onClick={() => setAccountOpen((o) => !o)}>
+                    <img
+                      src={avatarUrl}
+                      alt={`${user.first_name} ${user.last_name}`.trim() || "Profile"}
+                      onError={(event) => {
+                        event.currentTarget.onerror = null;
+                        event.currentTarget.src = "/book-placeholder.svg";
+                      }}
+                    />
+                  </button>
+                  {accountOpen &&(
+      
+                    <ul className="account-dropdown">
+                      <li className="nav-item item">{user.email}</li>
+                      <li className="nav-item item">{user.first_name} {user.last_name}</li>
+                     <li className="nav-item"><a className="nav-link" href="/AccountUpdate">Account</a></li>
+                    </ul>
+                    )
+                   }
+                </li>
+                </>
             ) : (
               <NavLink className="header-auth-button header-login-button" to="/login" onClick={closeMenu}>
                 Log in

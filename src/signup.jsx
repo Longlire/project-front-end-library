@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
 import api from "./axois";
 import "./signup.css";
 
@@ -148,7 +147,6 @@ export default function Signup() {
         </form>
 
           <p className="auth-switch">
-            Already have an account? <Link to="/login">Sign in</Link>
           </p>
         </section>
       </div>

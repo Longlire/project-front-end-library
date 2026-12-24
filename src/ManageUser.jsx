@@ -101,6 +101,23 @@ export default function Users() {
     setLoadError("");
     setReloadKey((key) => key + 1);
   };
+  const toggleStatus = async (id) => {
+  const user = users.find(u => u.id_utilisateur === id);
+  const newStatut = user.statut === "actif" ? "suspendu" : "actif";
+
+  try {
+    await api.put(`/adherents/${id}`, { statut: newStatut });
+
+    // Then update local state so the UI reflects it instantly
+    setUsers(prev =>
+      prev.map(u =>
+        u.id_adherent === id ? { ...u, statut: newStatut } : u
+      )
+    );
+  } catch (error) {
+    setFeedback(error.response?.data?.message || "Unable to update status.");
+  }
+};
 
   return (
     <main className="users-page">
@@ -202,7 +219,7 @@ export default function Users() {
           ) : filteredUsers.length === 0 ? (
             <div className="users-state">
               <span>No matching members</span>
-              <h3>Try adjusting your filters.</h3>
+              <h3>Try adjusting your Search.</h3>
               <p>No member matches the current search and status selection.</p>
               <button className="btn users-retry-button" onClick={clearFilters}>Clear filters</button>
             </div>
@@ -225,7 +242,7 @@ export default function Users() {
                     const initials = `${user.prenom?.charAt(0) || ""}${user.nom?.charAt(0) || ""}`.toUpperCase() || "U";
 
                     return (
-                      <tr key={user.id_adherent}>
+                      <tr key={user.id_utilisateur}>
                         <td>
                           <div className="member-identity">
                             <span className="member-avatar">{initials}</span>
@@ -254,9 +271,11 @@ export default function Users() {
                           </div>
                         </td>
                         <td>
-                          <span className={`member-status member-status-${status}`}>
+                          
+                          <span className={`member-status member-status-${status}`} onClick={() => toggleStatus(user.id_utilisateur)}>
                             {statusLabels[status] || "Unknown"}
                           </span>
+                         
                         </td>
                         <td className="text-end">
                           <button

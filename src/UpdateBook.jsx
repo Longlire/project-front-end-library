@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import api from "./axois";
 import BookForm from "./BookForm";
+import { getBookErrorMessage } from "./bookFormUtils";
 
 export default function UpdateBook() {
   const { id } = useParams();
@@ -39,22 +40,18 @@ export default function UpdateBook() {
     };
   }, [id]);
 
-  const handleUpdate = async (updatedBook) => {
+  const handleUpdate = async (formData) => {
     setSubmitting(true);
     setMessage({ type: "", text: "" });
 
     try {
-      await api.put(`/books/${id}`, updatedBook);
+      await api.put(`/books/${id}`, formData);
       setMessage({ type: "success", text: "The book details were updated successfully." });
       return false;
     } catch (error) {
-      const validationErrors = error.response?.data?.errors;
-      const firstValidationError = validationErrors
-        ? Object.values(validationErrors)[0]?.[0]
-        : null;
       setMessage({
         type: "error",
-        text: firstValidationError || error.response?.data?.message || "Unable to update this book.",
+        text: getBookErrorMessage(error, "Unable to update this book."),
       });
       return false;
     } finally {

@@ -142,6 +142,43 @@
   border-radius: 7px;
   font-size: 0.8rem;
   line-height: 1.5;
+  white-space: pre-line;
+}
+
+.book-preview-box {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px;
+  border: 1px solid var(--theme-border);
+  border-radius: 8px;
+  background: #f8faf8;
+}
+
+.book-preview-box img {
+  width: 60px;
+  height: 76px;
+  border-radius: 5px;
+  object-fit: cover;
+  background: #e8ede9;
+}
+
+.book-preview-box > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.book-preview-box strong {
+  color: #334239;
+  font-size: 0.8rem;
+}
+
+.book-preview-box span {
+  color: var(--theme-muted);
+  font-size: 0.74rem;
+  overflow-wrap: anywhere;
 }
 
 .book-form-message-success {

@@ -16,8 +16,17 @@ export default function Signin() {
 
     try {
       const response = await api.post("/login", user);
+
       localStorage.setItem("token", response.data.token);
+      const me = await api.get('/me');
+      const statut = me.data.user.statut;
+
+      if(statut == "actif"){
       navigate("/home");
+      }
+      if(statut == "suspendu"){
+        navigate("/suspendu");
+      }
     } catch (error) {
       if (error.response?.status === 401) {
         setMessage("Email or password is incorrect.");

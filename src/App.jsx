@@ -13,6 +13,7 @@ import UpdateBook from './UpdateBook'
 import About from './About'
 import Replay from './Replay'
 import ManageLoans from './ManageLoans'
+import AccountUpdate from './AccountUpdate'
 import './App.css';
 
 function App() {
@@ -34,6 +35,7 @@ function App() {
             <Route path='/about' element={<About/>}/>
             <Route path='/replay' element={<Replay/>}/>
             <Route path='/loans' element={<ManageLoans/>}/>
+            <Route path='/AccountUpdate' element={<AccountUpdate/>}/>
           </Routes>
         </div>
         <Footer/>
