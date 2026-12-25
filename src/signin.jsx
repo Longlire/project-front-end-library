@@ -82,9 +82,11 @@ export default function Signin() {
               required
             />
           </div>
-
+          <p className="fg-password " >
+          <Link to="/forgetpassword">Forgot password ?</Link>
+          </p>
           {message && <div className="auth-message auth-message-error" role="alert">{message}</div>}
-
+          
           <button className="auth-submit" type="submit" disabled={loading}>
             {loading ? "Signing in..." : "Sign in"}
           </button>

@@ -14,6 +14,8 @@ import About from './About'
 import Replay from './Replay'
 import ManageLoans from './ManageLoans'
 import AccountUpdate from './AccountUpdate'
+import ForgetPassword from './Forget_password'
+import ResetPassword from './ResetPassword'
 import './App.css';
 
 function App() {
@@ -36,6 +38,8 @@ function App() {
             <Route path='/replay' element={<Replay/>}/>
             <Route path='/loans' element={<ManageLoans/>}/>
             <Route path='/AccountUpdate' element={<AccountUpdate/>}/>
+            <Route path='/forgetpassword' element={<ForgetPassword/>}/>
+            <Route path='/resetpassword' element={<ResetPassword/>}/>
           </Routes>
         </div>
         <Footer/>

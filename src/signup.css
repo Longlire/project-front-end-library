@@ -257,8 +257,25 @@
   font-weight: 600;
   text-decoration: none;
 }
-
 .auth-switch a:hover {
+  color: #175c32;
+  text-decoration: underline;
+}
+.fg-password {
+  margin: 0;
+  padding: 18px 24px 22px;
+  border-top: 1px solid #edf1ed;
+  color: #828c84;
+  background: #fbfcfb;
+  font-size: 0.8rem;
+  text-align: right;
+}
+.fg-password a {
+  color: #287c47;
+  font-weight: 600;
+  text-decoration: none;
+}
+.fg-password a:hover {
   color: #175c32;
   text-decoration: underline;
 }
@@ -315,3 +332,4 @@
     font-size: 1.45rem;
   }
 }
+
